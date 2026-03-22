@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Http\Resources\UserResource;
+use Tymon\JWTAuth\Facades\JWTAuth;
+
 class UserController extends Controller
 {
     /**
@@ -74,4 +76,14 @@ class UserController extends Controller
     {
         //
     }
+
+    public function cek_token()
+
+{
+
+$user = JWTAuth::parseToken()->authenticate();
+
+return $this->success($user,200);
+
+}
 }
