@@ -25,7 +25,8 @@ class SiswaController extends Controller
     {
        $validator = Validator::make($request->all(),[
             'nama'=>'required',
-            'kelas_id'=>'required|exists:kelas,id'
+            'kelas_id'=>'required|exists:kelas,id',
+            'mapel_id' => 'required|exists:mapel, id'
         ]);
 
         if($validator->fails()){
